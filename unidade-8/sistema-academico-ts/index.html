@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Acadêmico</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Sistema Acadêmico</h1>
+    <p>Cadastro, atendimento e localização de setores</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Cadastrar estudante</h2>
+      <form id="form-cadastro">
+        <label>Matrícula (7 dígitos)
+          <input id="matricula" maxlength="7" placeholder="2026001" required>
+        </label>
+        <label>Nome
+          <input id="nome" placeholder="Nome do estudante" required>
+        </label>
+        <label>Curso
+          <input id="curso" placeholder="TADS" required>
+        </label>
+        <button type="submit">Cadastrar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Consultar estudante</h2>
+      <form id="form-consulta">
+        <label>Matrícula
+          <input id="matricula-consulta" maxlength="7" required>
+        </label>
+        <button type="submit">Consultar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Histórico de nome</h2>
+      <label>Matrícula
+        <input id="matricula-edicao" maxlength="7">
+      </label>
+      <label>Novo nome
+        <input id="novo-nome" placeholder="Novo nome">
+      </label>
+      <button id="btn-alterar" type="button">Alterar nome</button>
+      <button id="btn-desfazer" type="button" class="secondary">Desfazer última alteração</button>
+    </section>
+
+    <section class="card">
+      <h2>Contagem por curso</h2>
+      <label>Curso
+        <input id="curso-contagem" placeholder="TADS">
+      </label>
+      <button id="btn-contagem" type="button">Consultar quantidade</button>
+    </section>
+
+    <section class="card">
+      <h2>Atendimento de chamados</h2>
+      <label>Número do chamado
+        <input id="id-chamado" type="number" placeholder="101">
+      </label>
+      <button id="btn-enfileirar" type="button">Adicionar chamado</button>
+      <button id="btn-atender" type="button" class="secondary">Atender próximo</button>
+    </section>
+
+    <section class="card">
+      <h2>Consultar rota entre setores</h2>
+      <label>Origem
+        <input id="origem" value="PORTARIA">
+      </label>
+      <label>Destino
+        <input id="destino" value="LABORATÓRIOS">
+      </label>
+      <button id="btn-rota" type="button">Consultar rota</button>
+    </section>
+
+    <section class="card resultado">
+      <h2>Resultado</h2>
+      <pre id="resultado" aria-live="polite">Sistema iniciado. Escolha uma operação.</pre>
+    </section>
+  </main>
+
+  <script type="module" src="/src/ui/main.ts"></script>
+</body>
+</html>
